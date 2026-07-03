@@ -1,0 +1,13 @@
+.git
+.github
+.next
+.venv
+__pycache__
+node_modules
+coverage
+.pytest_cache
+.ruff_cache
+.DS_Store
+.env
+.env.*
+!.env.example
