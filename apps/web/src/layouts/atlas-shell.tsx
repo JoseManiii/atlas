@@ -8,6 +8,7 @@ import {
   Package,
   Settings,
   Truck,
+  Users,
   Warehouse,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +27,7 @@ const navigationItems: NavigationItem[] = [
   { href: "/products", icon: Package, label: "Products", startsWith: "/products" },
   { href: "/purchase-orders", icon: Truck, label: "Purchase Orders", startsWith: "/purchase-orders" },
   { href: "/inventory", icon: Warehouse, label: "Inventory", startsWith: "/inventory" },
+  { href: "/customers", icon: Users, label: "Customers", startsWith: "/customers" },
   { href: "/settings", icon: Settings, label: "Settings", startsWith: "/settings" },
 ];
 
