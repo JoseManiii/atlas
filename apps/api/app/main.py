@@ -7,6 +7,7 @@ from app.api.health import router as health_router
 from app.api.inventory import router as inventory_router
 from app.api.products import router as products_router
 from app.api.purchase_orders import router as purchase_orders_router
+from app.api.sales_orders import router as sales_orders_router
 from app.api.settings import router as settings_router
 from app.api.users import me_router
 from app.api.users import router as users_router
@@ -34,6 +35,7 @@ def create_app() -> FastAPI:
     app.include_router(purchase_orders_router)
     app.include_router(inventory_router)
     app.include_router(customers_router)
+    app.include_router(sales_orders_router)
     app.include_router(settings_router)
 
     return app

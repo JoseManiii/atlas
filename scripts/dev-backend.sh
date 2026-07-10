@@ -61,5 +61,5 @@ PY
 
 "$PYTHON_BIN" -m alembic upgrade head
 echo "Skipping seed: clean foundation mode does not create demo data."
-"$PYTHON_BIN" -m pytest tests/test_health.py tests/test_clean_foundation.py tests/test_company_profiles.py tests/test_vendors.py tests/test_products.py tests/test_purchase_orders.py tests/test_customers.py
+"$PYTHON_BIN" -m pytest tests/test_health.py tests/test_clean_foundation.py tests/test_company_profiles.py tests/test_vendors.py tests/test_products.py tests/test_purchase_orders.py tests/test_customers.py tests/test_sales_orders.py
 "$PYTHON_BIN" -m uvicorn app.main:app --reload

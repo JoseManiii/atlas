@@ -9,6 +9,7 @@ from app.models.purchase_order import (
     PurchaseOrderReceipt,
     PurchaseOrderReceiptLine,
 )
+from app.models.sales_order import SalesOrder, SalesOrderLine
 from app.models.user import User
 from app.models.vendor import Vendor
 
@@ -23,6 +24,8 @@ __all__ = [
     "PurchaseOrderLine",
     "PurchaseOrderReceipt",
     "PurchaseOrderReceiptLine",
+    "SalesOrder",
+    "SalesOrderLine",
     "User",
     "Vendor",
 ]

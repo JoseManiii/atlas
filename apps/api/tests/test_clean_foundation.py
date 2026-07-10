@@ -15,7 +15,6 @@ def test_unapproved_operational_routes_are_not_exposed(client: TestClient) -> No
         "/companies/00000000-0000-4000-8000-000000000001/warehouses",
         "/api/invoices",
         "/api/receiving",
-        "/api/sales-orders",
         "/api/shipping",
         "/api/warehouses",
     ]:
