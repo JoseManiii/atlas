@@ -17,7 +17,3 @@ class Company(AuditMixin, SoftDeleteMixin, Base):
     timezone: Mapped[str] = mapped_column(String(64), nullable=False)
 
     users = relationship("User", back_populates="company")
-    warehouses = relationship("Warehouse", back_populates="company")
-    products = relationship("Product", back_populates="company")
-    vendors = relationship("Vendor", back_populates="company")
-    customers = relationship("Customer", back_populates="company")

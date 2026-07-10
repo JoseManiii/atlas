@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
+
+import { AtlasToastProvider } from "@/components/toast-provider";
+
 import "./globals.css";
 
 export const metadata: Metadata = {
   title: "Atlas",
-  description: "AI Operations System for wholesale distributors.",
+  description: "Operations system for wholesale distributors.",
 };
 
 export default function RootLayout({
@@ -13,7 +16,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <AtlasToastProvider>{children}</AtlasToastProvider>
+      </body>
     </html>
   );
 }

@@ -8,15 +8,29 @@ FastAPI backend for Atlas.
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-cp .env.example .env
-uvicorn app.main:app --reload
+cd ../..
+./scripts/dev-backend.sh
 ```
 
 The health check is available at `GET /health`.
 
-## Company Domain
+For backend tests, run:
 
-The Company Domain includes companies, company-scoped users, and company-scoped warehouses.
+```bash
+cd ../..
+./scripts/test-backend.sh
+```
+
+The helper scripts create `apps/api/.env` only if it is missing and validate that
+`CORS_ORIGINS` uses JSON format:
+
+```bash
+CORS_ORIGINS=["http://localhost:3000","http://127.0.0.1:3000"]
+```
+
+## Foundation Routes
+
+The clean foundation keeps only health, company, and user plumbing active.
 
 Key endpoints:
 
@@ -28,17 +42,9 @@ Key endpoints:
 - `GET /companies/{company_id}/users/{user_id}`
 - `PATCH /companies/{company_id}/users/{user_id}`
 - `POST /users`
-- `GET /companies/{company_id}/warehouses`
-- `POST /companies/{company_id}/warehouses`
-- `GET /companies/{company_id}/warehouses/{warehouse_id}`
-- `PATCH /companies/{company_id}/warehouses/{warehouse_id}`
 
-## Domain Foundation Seed
+## Seed Data
 
-After applying migrations, load demo data with:
-
-```bash
-python -m app.db.seed
-```
-
-The seed creates one demo company with users, warehouse, products, vendors, customers, inventory, orders, actions, events, notes, and documents.
+Normal local development starts with a clean operational database. `python -m
+app.db.seed` is intentionally a no-op in foundation mode and does not create
+demo records.

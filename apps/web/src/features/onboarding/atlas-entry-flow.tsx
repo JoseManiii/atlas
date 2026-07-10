@@ -51,7 +51,7 @@ export function AtlasEntryFlow() {
           <div>
             <p className="text-sm font-medium text-muted-foreground">Atlas</p>
             <h1 className="text-xl font-semibold tracking-normal">
-              AI Operations System for Distributors
+              Operations System for Distributors
             </h1>
           </div>
           <StepRail currentStep={step} />
@@ -73,7 +73,7 @@ export function AtlasEntryFlow() {
               {step === "company" &&
                 "Create the company record that future users, workflows, and operating data will belong to."}
               {step === "today" &&
-                "A quiet operating surface for daily priorities, exceptions, and AI-assisted work."}
+                "A quiet operating surface for daily priorities, exceptions, and operational work."}
             </p>
           </div>
 
@@ -144,7 +144,7 @@ export function AtlasEntryFlow() {
                 <div className="rounded-md border border-border bg-muted/40 p-4">
                   <p className="text-sm font-medium">Operating queue</p>
                   <p className="mt-1 text-sm text-muted-foreground">
-                    Orders, inventory exceptions, purchasing work, and AI actions will appear here.
+                    Orders, inventory exceptions, and purchasing work will appear here.
                   </p>
                 </div>
               </div>

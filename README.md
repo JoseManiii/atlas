@@ -1,8 +1,10 @@
 # Atlas
 
-Atlas is an AI-native Operations System for wholesale distributors.
+Atlas is an operational ERP foundation for wholesale distributors.
 
-This repository contains the production foundation for the Atlas monorepo. It intentionally avoids business logic for now.
+This repository contains the clean foundation for the Atlas monorepo. The app
+currently exposes only blank modules for Dashboard, Vendors, Products, Purchase
+Orders, and Inventory so workflows can be designed and approved step by step.
 
 ## Structure
 
@@ -16,7 +18,12 @@ atlas/
 │   └── ui/         # Shared UI components
 ├── docs/
 │   ├── APS/
+│   ├── AR/
 │   ├── ES/
+│   ├── INV/
+│   ├── PCS/
+│   ├── SO/
+│   ├── WH/
 │   └── ADR/
 ├── docker-compose.yml
 └── README.md
@@ -32,8 +39,8 @@ atlas/
 ## Environment
 
 ```bash
-cp apps/api/.env.example apps/api/.env
-cp apps/web/.env.example apps/web/.env.local
+cp -n apps/api/.env.example apps/api/.env
+cp -n apps/web/.env.example apps/web/.env.local
 ```
 
 ## Start PostgreSQL
@@ -51,8 +58,11 @@ cd apps/api
 python -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
-uvicorn app.main:app --reload
+cd ../..
+./scripts/dev-backend.sh
 ```
+
+`./scripts/dev-backend.sh` does not load demo data. The foundation starts clean.
 
 Health check:
 
@@ -76,7 +86,8 @@ Backend:
 ```bash
 cd apps/api
 ruff check .
-pytest
+cd ../..
+./scripts/test-backend.sh
 ```
 
 Frontend:
@@ -96,3 +107,15 @@ cd apps/api
 alembic revision --autogenerate -m "describe change"
 alembic upgrade head
 ```
+
+## Reset Local Development Data
+
+To reset local operational records while preserving only the baseline local
+company/user, run:
+
+```bash
+./scripts/reset-dev-data.sh
+```
+
+This removes local operational records and uploaded files. Workflow-specific
+records should be introduced only after the corresponding module is approved.

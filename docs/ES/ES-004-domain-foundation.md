@@ -75,12 +75,15 @@ The demo seed creates one company with:
 - One note
 - One document
 
-Run seed data after migrations:
+Run demo seed data explicitly after migrations only when a showcase dataset is needed:
 
 ```bash
 cd apps/api
 python -m app.db.seed
 ```
+
+Normal development and reset testing should leave the database empty unless a test
+creates records directly.
 
 ## Verification
 
