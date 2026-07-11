@@ -60,4 +60,4 @@ if not isinstance(origins, list) or not all(isinstance(origin, str) for origin i
 PY
 
 "$PYTHON_BIN" -m alembic upgrade head
-"$PYTHON_BIN" -m pytest tests/test_health.py tests/test_clean_foundation.py tests/test_company_profiles.py tests/test_vendors.py tests/test_products.py tests/test_purchase_orders.py tests/test_customers.py tests/test_sales_orders.py
+"$PYTHON_BIN" -m pytest tests/test_health.py tests/test_clean_foundation.py tests/test_company_profiles.py tests/test_vendors.py tests/test_products.py tests/test_purchase_orders.py tests/test_customers.py tests/test_sales_orders.py tests/test_shipping.py

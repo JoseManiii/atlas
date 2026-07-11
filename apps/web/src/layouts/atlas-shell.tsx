@@ -30,6 +30,7 @@ const navigationItems: NavigationItem[] = [
   { href: "/inventory", icon: Warehouse, label: "Inventory", startsWith: "/inventory" },
   { href: "/customers", icon: Users, label: "Customers", startsWith: "/customers" },
   { href: "/sales-orders", icon: ShoppingCart, label: "Sales Orders", startsWith: "/sales-orders" },
+  { href: "/shipping", icon: Truck, label: "Shipping", startsWith: "/shipping" },
   { href: "/settings", icon: Settings, label: "Settings", startsWith: "/settings" },
 ];
 

@@ -19,7 +19,10 @@ export const salesOrderStatusOptions = [
 export type SalesOrderStatus = (typeof salesOrderStatusOptions)[number];
 
 export type SalesOrderLine = {
+  average_unit_cost: string;
   id: string;
+  line_cost: string;
+  line_profit: string;
   line_number: number;
   line_total: string;
   product_id: string;
@@ -37,9 +40,12 @@ export type SalesOrder = {
   customer_name: string;
   customer_po_number: string | null;
   id: string;
+  estimated_cost: string;
   lines: SalesOrderLine[];
+  margin_percent: string;
   notes: string | null;
   order_date: string;
+  profit: string;
   sales_order_id: string;
   sales_order_number: number;
   status: SalesOrderStatus;
@@ -191,6 +197,13 @@ export function formatSalesOrderMoney(value: string | number | null) {
   const amount = Number(value);
   if (Number.isNaN(amount)) return "Not set";
   return new Intl.NumberFormat("en-US", { currency: "USD", style: "currency" }).format(amount);
+}
+
+export function formatSalesOrderPercent(value: string | number | null) {
+  if (value === null || value === "") return "—";
+  const amount = Number(value);
+  if (Number.isNaN(amount)) return "—";
+  return `${amount.toFixed(2)}%`;
 }
 
 function nullable(value: string) {

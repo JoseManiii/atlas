@@ -20,6 +20,7 @@ import {
   type SalesOrderFormValues,
   formValuesFromSalesOrder,
   formatSalesOrderMoney,
+  formatSalesOrderPercent,
   listActiveCustomers,
   listActiveProducts,
   salesOrderApi,
@@ -136,6 +137,8 @@ export function SalesOrderDetailPage({ salesOrderId }: { salesOrderId: string })
         href: `/sales-orders/${salesOrderId}`,
         cells: {
           line_total: formatSalesOrderMoney(line.line_total),
+          line_profit: formatSalesOrderMoney(line.line_profit),
+          average_unit_cost: formatSalesOrderMoney(line.average_unit_cost),
           product: { content: line.product_name, title: line.product_name },
           quantity_ordered: line.quantity_ordered,
           sales_price: formatSalesOrderMoney(line.sales_price),
@@ -196,10 +199,10 @@ export function SalesOrderDetailPage({ salesOrderId }: { salesOrderId: string })
           </div>
 
           <div className="grid gap-4 md:grid-cols-4">
-            <Metric label="Customer" value={order.customer_name} />
-            <Metric label="Customer PO #" value={order.customer_po_number ?? "Not set"} />
-            <Metric label="Order Date" value={order.order_date} />
             <Metric label="Total" value={formatSalesOrderMoney(order.total)} />
+            <Metric label="Estimated Cost" value={formatSalesOrderMoney(order.estimated_cost)} />
+            <Metric label="Profit" value={formatSalesOrderMoney(order.profit)} />
+            <Metric label="Margin %" value={formatSalesOrderPercent(order.margin_percent)} />
           </div>
 
           <Card>
@@ -217,6 +220,12 @@ export function SalesOrderDetailPage({ salesOrderId }: { salesOrderId: string })
                   { key: "unit_type", label: "Unit Type", className: "w-[110px]" },
                   { key: "quantity_ordered", label: "Quantity Ordered", className: "w-[160px]" },
                   { key: "sales_price", label: "Sales Price", className: "w-[120px]" },
+                  {
+                    key: "average_unit_cost",
+                    label: "Average Cost",
+                    className: "hidden w-[130px] lg:table-cell",
+                  },
+                  { key: "line_profit", label: "Line Profit", className: "hidden w-[120px] xl:table-cell" },
                   { key: "line_total", label: "Line Total", className: "w-[120px]" },
                 ]}
                 emptyMessage="No lines."

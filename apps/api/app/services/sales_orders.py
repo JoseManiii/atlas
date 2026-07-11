@@ -2,14 +2,18 @@ from decimal import Decimal
 from uuid import UUID
 
 from fastapi import HTTPException, status
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.models.customer import Customer
+from app.models.inventory import Inventory
 from app.models.product import Product
 from app.models.sales_order import SalesOrder, SalesOrderLine
 from app.repositories.sales_orders import SalesOrderRepository
 from app.schemas.sales_order import SalesOrderCreate, SalesOrderRead, SalesOrderUpdate
+
+PERCENT_SCALE = Decimal("0.01")
 
 
 class SalesOrderService:
@@ -37,11 +41,13 @@ class SalesOrderService:
             search=search,
             status=status,
         )
-        return [serialize_sales_order(order) for order in orders], total
+        average_costs = inventory_average_costs(self.db, company_id=company_id, orders=orders)
+        return [serialize_sales_order(order, average_costs=average_costs) for order in orders], total
 
     def get_sales_order(self, *, company_id: UUID, sales_order_id: UUID) -> SalesOrderRead:
         order = self._get_order(company_id=company_id, sales_order_id=sales_order_id)
-        return serialize_sales_order(order)
+        average_costs = inventory_average_costs(self.db, company_id=company_id, orders=[order])
+        return serialize_sales_order(order, average_costs=average_costs)
 
     def get_sales_order_entity(self, *, company_id: UUID, sales_order_id: UUID) -> SalesOrder:
         return self._get_order(company_id=company_id, sales_order_id=sales_order_id)
@@ -160,12 +166,38 @@ def replace_lines(order: SalesOrder, lines) -> None:
         )
 
 
-def serialize_sales_order(order: SalesOrder) -> SalesOrderRead:
-    total = Decimal("0")
+def inventory_average_costs(
+    db: Session,
+    *,
+    company_id: UUID,
+    orders: list[SalesOrder],
+) -> dict[UUID, Decimal]:
+    product_ids = {line.product_id for order in orders for line in order.lines}
+    if not product_ids:
+        return {}
+
+    rows = db.execute(
+        select(Inventory.product_id, Inventory.average_unit_cost).where(
+            Inventory.company_id == company_id,
+            Inventory.product_id.in_(product_ids),
+        )
+    )
+    return {product_id: average_unit_cost for product_id, average_unit_cost in rows}
+
+
+def serialize_sales_order(
+    order: SalesOrder,
+    *,
+    average_costs: dict[UUID, Decimal] | None = None,
+) -> SalesOrderRead:
+    average_costs = average_costs or {}
+    totals = sales_order_profitability(order, average_costs=average_costs)
     lines = []
     for line in order.lines:
         line_total = line.quantity_ordered * line.sales_price
-        total += line_total
+        average_unit_cost = average_costs.get(line.product_id, Decimal("0"))
+        line_cost = line.quantity_ordered * average_unit_cost
+        line_profit = line_total - line_cost
         lines.append(
             {
                 "id": line.id,
@@ -176,6 +208,9 @@ def serialize_sales_order(order: SalesOrder) -> SalesOrderRead:
                 "unit_type": line.product.unit_type,
                 "quantity_ordered": line.quantity_ordered,
                 "sales_price": line.sales_price,
+                "average_unit_cost": average_unit_cost,
+                "line_cost": line_cost,
+                "line_profit": line_profit,
                 "line_total": line_total,
             }
         )
@@ -192,7 +227,35 @@ def serialize_sales_order(order: SalesOrder) -> SalesOrderRead:
         status=order.status,
         notes=order.notes,
         lines=lines,
-        total=total,
+        total=totals["revenue"],
+        estimated_cost=totals["cost"],
+        profit=totals["profit"],
+        margin_percent=totals["margin_percent"],
         created_at=order.created_at,
         updated_at=order.updated_at,
     )
+
+
+def sales_order_profitability(
+    order: SalesOrder,
+    *,
+    average_costs: dict[UUID, Decimal] | None = None,
+) -> dict[str, Decimal]:
+    average_costs = average_costs or {}
+    revenue = Decimal("0")
+    cost = Decimal("0")
+    for line in order.lines:
+        revenue += line.quantity_ordered * line.sales_price
+        cost += line.quantity_ordered * average_costs.get(line.product_id, Decimal("0"))
+
+    profit = revenue - cost
+    margin_percent = Decimal("0")
+    if revenue != 0:
+        margin_percent = ((profit / revenue) * Decimal("100")).quantize(PERCENT_SCALE)
+
+    return {
+        "revenue": revenue,
+        "cost": cost,
+        "profit": profit,
+        "margin_percent": margin_percent,
+    }

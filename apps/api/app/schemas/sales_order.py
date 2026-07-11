@@ -43,6 +43,9 @@ class SalesOrderLineRead(BaseModel):
     unit_type: str
     quantity_ordered: Decimal
     sales_price: Decimal
+    average_unit_cost: Decimal
+    line_cost: Decimal
+    line_profit: Decimal
     line_total: Decimal
 
 
@@ -59,6 +62,9 @@ class SalesOrderRead(BaseModel):
     notes: str | None
     lines: list[SalesOrderLineRead]
     total: Decimal
+    estimated_cost: Decimal
+    profit: Decimal
+    margin_percent: Decimal
     created_at: datetime
     updated_at: datetime
 

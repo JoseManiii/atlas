@@ -20,6 +20,7 @@ import {
   type SalesOrderFormValues,
   emptySalesOrderFormValues,
   formatSalesOrderMoney,
+  formatSalesOrderPercent,
   formatSalesOrderStatus,
   listActiveCustomers,
   listActiveProducts,
@@ -106,6 +107,8 @@ export function SalesOrdersPage() {
           sales_order_id: order.sales_order_id,
           status: <SalesOrderStatusBadge status={order.status} />,
           total: formatSalesOrderMoney(order.total),
+          profit: formatSalesOrderMoney(order.profit),
+          margin_percent: formatSalesOrderPercent(order.margin_percent),
         },
       })),
     [orders],
@@ -200,6 +203,12 @@ export function SalesOrdersPage() {
                   { key: "order_date", label: "Order Date", className: "w-[130px]" },
                   { key: "status", label: "Status", className: "w-[160px]" },
                   { key: "total", label: "Total", className: "w-[120px]" },
+                  { key: "profit", label: "Profit", className: "hidden w-[120px] lg:table-cell" },
+                  {
+                    key: "margin_percent",
+                    label: "Margin %",
+                    className: "hidden w-[120px] xl:table-cell",
+                  },
                 ]}
                 emptyMessage="No sales orders match these filters."
                 rows={rows}

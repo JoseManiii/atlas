@@ -10,6 +10,7 @@ from app.models.purchase_order import (
     PurchaseOrderReceiptLine,
 )
 from app.models.sales_order import SalesOrder, SalesOrderLine
+from app.models.shipping import ShippingRoute, ShippingRouteAssignment
 from app.models.user import User
 from app.models.vendor import Vendor
 
@@ -26,6 +27,8 @@ __all__ = [
     "PurchaseOrderReceiptLine",
     "SalesOrder",
     "SalesOrderLine",
+    "ShippingRoute",
+    "ShippingRouteAssignment",
     "User",
     "Vendor",
 ]
